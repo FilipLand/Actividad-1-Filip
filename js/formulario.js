@@ -8,15 +8,9 @@ export function iniciarFormulario() {
 
   formulario.addEventListener("submit", evento => {
     evento.preventDefault();
-
     const datos = new FormData(formulario);
     const titulo = datos.get("titulo");
     const prioridad = datos.get("prioridad");
-
-    if (typeof titulo !== "string" || titulo.trim().length < 3) {
-      mostrarMensaje("El título debe tener al menos 3 caracteres.");
-      return;
-    }
 
     const creada = crearIncidencia({ titulo, prioridad });
     if (creada) {

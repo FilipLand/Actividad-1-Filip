@@ -6,8 +6,19 @@ import { renderizar, mostrarMensaje } from "./interfaz.js";
 export function iniciarFormulario() {
   const formulario = document.querySelector("#form-incidencia");
 
-  // RETO A — Completa estos pasos:
-  // 1. Escucha el evento "submit" del formulario con addEventListener().
+  formulario.addEventListener("submit", evento => {
+    evento.preventDefault();
+    const datos = new FormData(formulario);
+    const titulo = datos.get("titulo");
+    const prioridad = datos.get("prioridad");
+
+    const creada = crearIncidencia({ titulo, prioridad });
+    if (creada) {
+      renderizar();
+      formulario.reset();
+    }
+    mostrarMensaje(datos);
+  })
   // 2. Usa evento.preventDefault() para impedir la recarga de la página.
   // 3. Lee el título y la prioridad con new FormData(formulario).
   // 4. Comprueba que el título, sin espacios en los extremos, tenga >= 3 caracteres.
@@ -20,8 +31,8 @@ export function iniciarFormulario() {
   // PISTA: datos.get("titulo") y datos.get("prioridad")
 
   // Mientras esta función esté incompleta, el formulario no añade tarjetas.
-  void formulario;
-  void crearIncidencia;
-  void renderizar;
-  void mostrarMensaje;
+  // void formulario;
+  // void crearIncidencia;
+  // void renderizar;
+  // void mostrarMensaje;
 }

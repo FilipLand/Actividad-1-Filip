@@ -12,25 +12,22 @@ export function iniciarAcciones() {
    const boton = evento.target.closest("button[data-accion]")
     if(!boton|| !lista.contains(boton))return;
     const accion = boton.dataset.accion;
-    const id = boton.dataset.id;
+    const id =Number(boton.dataset.id);
     if(accion === "alternar"){
       alternarResuelta(id);
     }else if(accion === "eliminar"){
       eliminarIncidencia(id);
     }else{
       return;
-
     }
     renderizar();
     mostrarMensaje();
-
-
   });
  
   // Mientras esta función esté incompleta, las tarjetas se ven pero no reaccionan.
-  void lista;
-  void alternarResuelta;
-  void eliminarIncidencia;
-  void renderizar;
-  void mostrarMensaje;
+  // void lista;
+  // void alternarResuelta;
+  // void eliminarIncidencia;
+  // void renderizar;
+  // void mostrarMensaje;
 }

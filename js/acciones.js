@@ -7,6 +7,7 @@ export function iniciarAcciones() {
   const lista = document.querySelector("#lista-incidencias");
 
   // RETO B — Completa estos pasos:
+
   lista.addEventListener("click",evento=>{
    const boton = evento.target.closest("button[data-accion]")
     if(!boton|| !lista.contains(boton))return;
